@@ -143,8 +143,7 @@ def _chan_with_event(tmp_path):
 def test_event_font_save_list_delete(tmp_path):
     channels, ev = _chan_with_event(tmp_path)
     # use an existing fixture font's bytes (a real loadable font so save passes)
-    import pathlib
-    font_bytes = next((pathlib.Path("tests/fixtures/channels/erf/fonts")).glob("*.ttf")).read_bytes()
+    font_bytes = next(Path("tests/fixtures/channels/erf/fonts").glob("*.ttf")).read_bytes()
     _fa.save_event_font(channels, "erf", "ev", "Special.ttf", font_bytes)
     assert "Special.ttf" in _fa.list_event_fonts(channels, "erf", "ev")
     _fa.delete_event_font(channels, "erf", "ev", "Special.ttf")
@@ -153,8 +152,7 @@ def test_event_font_save_list_delete(tmp_path):
 
 def test_event_font_in_use_is_refused(tmp_path):
     channels, ev = _chan_with_event(tmp_path)
-    import pathlib
-    font_bytes = next((pathlib.Path("tests/fixtures/channels/erf/fonts")).glob("*.ttf")).read_bytes()
+    font_bytes = next(Path("tests/fixtures/channels/erf/fonts").glob("*.ttf")).read_bytes()
     _fa.save_event_font(channels, "erf", "ev", "Special.ttf", font_bytes)
     (ev / "brand.json").write_text(_json.dumps(
         {"fonts": {"hook": "fonts/Special.ttf", "small": "fonts/Special.ttf"}}), encoding="utf-8")
