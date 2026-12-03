@@ -6,12 +6,11 @@ name: PR Title Lint
 # release-please sees nothing releasable and opens no Release PR — with nothing
 # anywhere reporting an error. This fails such a PR before it can be merged.
 #
-# pull_request_target (not pull_request): runs in the base-repo context so the
-# check can be reported on PRs from forks too. It does NOT check out or run PR
-# code — the action only reads the title via GITHUB_TOKEN — so there is no
-# untrusted-code execution path here.
+# pull_request, not pull_request_target: GitHub blocks the latter on public
+# repositories by default. The action reads the title from the event payload,
+# so a read-only token suffices, on fork and Dependabot PRs too.
 on:
-  pull_request_target:
+  pull_request:
     types: [opened, edited, reopened, synchronize]
 permissions:
   pull-requests: read
