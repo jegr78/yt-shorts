@@ -33,7 +33,7 @@ jobs:
       # push triggers release.yml natively. Falls back to GITHUB_TOKEN when the
       # secret is missing — then CI on the Release PR needs a manual
       # close/reopen, and the dispatch step below builds the binaries.
-      - uses: googleapis/release-please-action@45996ed1f6d02564a971a2fa1b5860e934307cf7  # v5
+      - uses: googleapis/release-please-action@668c1de704f17c706ec89857d41bc761a4835d9a  # v5
         id: release
         with:
           token: ${{ secrets.RELEASE_PLEASE_TOKEN || github.token }}
